@@ -1,0 +1,27 @@
+.toast {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border: 1px solid #25558a;
+  border-radius: 8px;
+  background: #122b45;
+  color: #dcecff;
+  max-width: 90vw;
+}
+.toast.success {
+  background: #14362a;
+  border-color: #28734e;
+}
+.toast.danger {
+  background: #3b191c;
+  border-color: #8b3030;
+}
+.toast button {
+  border: 0;
+  background: none;
+}

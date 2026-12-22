@@ -1,0 +1,220 @@
+.date-picker {
+  position: relative;
+  display: grid;
+  align-content: start;
+  align-self: start;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  min-width: 0;
+  width: 100%;
+  font-family: inherit;
+}
+
+.date-picker-clearable {
+  grid-template-columns: minmax(0, 1fr) 40px;
+}
+
+.date-picker-label {
+  grid-column: 1 / -1;
+  color: var(--muted, #9299a3);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.date-picker .date-picker-trigger,
+.date-picker .date-picker-clear {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  min-height: 40px;
+  padding: 10px 12px;
+  border: 1px solid var(--border, #252b33);
+  border-radius: 6px;
+  background: var(--bg-input, #151b23);
+  color: var(--text, #edf0f4);
+  font: inherit;
+  font-size: 13px;
+  line-height: 18px;
+  cursor: pointer;
+  transition: background 160ms ease, border-color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.date-picker .date-picker-trigger {
+  width: 100%;
+  justify-content: flex-start;
+  gap: 9px;
+  text-align: left;
+}
+
+.date-picker .date-picker-clear {
+  justify-content: center;
+  width: 40px;
+  padding: 0;
+}
+
+.date-picker .date-picker-trigger:hover:not(:disabled),
+.date-picker .date-picker-clear:hover:not(:disabled) {
+  border-color: #3c444e;
+  background: var(--bg-hover, #181e26);
+}
+
+.date-picker .date-picker-trigger:focus-visible,
+.date-picker .date-picker-clear:focus-visible,
+.date-picker-open .date-picker-trigger {
+  border-color: var(--red, #ff3028);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(255, 48, 40, 0.1);
+}
+
+.date-picker .date-picker-trigger:disabled,
+.date-picker .date-picker-clear:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.date-picker-trigger > svg,
+.date-picker-clear > svg {
+  color: var(--muted, #9299a3);
+  flex-shrink: 0;
+}
+
+.date-picker-value {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.date-picker-placeholder {
+  color: var(--muted, #9299a3);
+}
+
+.date-picker-chevron {
+  transition: transform 160ms ease;
+}
+
+.date-picker-open {
+  z-index: 51;
+}
+
+.date-picker-open .date-picker-chevron {
+  transform: rotate(180deg);
+  color: var(--red, #ff3028);
+}
+
+.date-picker-disabled .date-picker-label {
+  opacity: 0.55;
+}
+
+.date-popover {
+  position: fixed;
+  z-index: 10000;
+  inset: auto;
+  margin: 0;
+  box-sizing: border-box;
+  width: min(340px, calc(100vw - 16px));
+  min-width: 0;
+  max-width: none;
+  padding: 12px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--bg-panel, #10151b);
+  color: var(--text, #edf0f4);
+  font-family: inherit;
+  border: 1px solid var(--border, #252b33);
+  border-radius: 8px;
+  box-shadow: 0 12px 40px #0009;
+}
+
+.date-popover .calendar {
+  width: 100%;
+  min-width: 0;
+}
+
+.date-popover .calendar-toolbar {
+  gap: 4px;
+  margin: 0 0 10px;
+}
+
+.date-popover .calendar-toolbar strong {
+  font-size: 13px;
+}
+
+.date-popover .calendar-toolbar button {
+  min-height: 32px;
+  padding: 5px 7px;
+  font-size: 11px;
+}
+
+.date-popover .calendar-grid {
+  gap: 3px;
+}
+
+.date-popover .calendar-grid small {
+  padding: 5px 0;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.date-popover .calendar-grid button {
+  min-width: 0;
+  min-height: 34px;
+  padding: 4px 1px;
+  border-radius: 5px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  background: var(--bg-input, #151b23);
+  color: var(--text, #edf0f4);
+}
+
+.date-popover .calendar-grid button.muted:not(.selected) {
+  color: var(--muted, #9299a3);
+  opacity: 0.65;
+}
+
+.date-popover
+  .calendar-grid
+  button[aria-current='date']:not(.selected):not(:disabled) {
+  border-color: var(--red, #ff3028);
+}
+
+.date-popover .calendar-grid button:hover:not(:disabled),
+.date-popover .calendar-grid button.selected {
+  color: var(--red, #ff3028);
+  background: var(--bg-active, #2b1215);
+  border-color: var(--red, #ff3028);
+}
+
+.date-popover .calendar-grid button:disabled {
+  color: var(--muted, #9299a3);
+  opacity: 0.32;
+  cursor: not-allowed;
+}
+
+.date-popover .calendar-day-dots:empty {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  .date-popover {
+    padding: 9px;
+  }
+  .date-popover .calendar-grid {
+    gap: 2px;
+  }
+  .date-popover .calendar-grid button {
+    min-height: 40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .date-picker .date-picker-trigger,
+  .date-picker .date-picker-clear,
+  .date-picker-chevron {
+    transition: none;
+  }
+}

@@ -1,0 +1,257 @@
+.user-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 960px;
+  width: 100%;
+  margin: 0 auto;
+  color: var(--text, #edf0f4);
+}
+.user-form .uf-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 20px;
+  background: var(--bg-panel, #10151b);
+  border: 1px solid var(--border, #252b33);
+  border-radius: 12px;
+}
+.user-form .uf-header h2 {
+  margin: 0 0 5px;
+  font-size: 21px;
+  font-weight: 700;
+}
+.user-form .uf-header p,
+.user-form .uf-help,
+.user-form .uf-notice p {
+  margin: 0;
+  color: var(--muted, #9299a3);
+  font-size: 13px;
+  line-height: 1.55;
+}
+.user-form .uf-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: #ff302815;
+  color: var(--red, #ff3028);
+  border: 1px solid #ff302830;
+}
+.user-form .uf-section {
+  min-width: 0;
+  margin: 0;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  border: 1px solid var(--border, #252b33);
+  border-radius: 12px;
+  background: var(--bg-panel, #10151b);
+}
+.user-form .uf-section legend {
+  padding: 0 9px;
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--text, #edf0f4);
+}
+.user-form .uf-section legend svg {
+  vertical-align: middle;
+  margin-right: 7px;
+  color: var(--red, #ff3028);
+}
+.user-form .uf-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.user-form .uf-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+  margin: 0;
+}
+.user-form .uf-field .form-input {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+.user-form .uf-required {
+  color: var(--red, #ff3028);
+}
+.user-form .uf-phone {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+}
+.user-form .uf-phone > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 58px;
+  background: var(--bg-input, #151b23);
+  border: 1px solid var(--border, #252b33);
+  border-radius: 7px;
+  font-size: 14px;
+}
+.user-form .uf-phone input {
+  flex: 1;
+}
+.user-form input[type='date'] {
+  color-scheme: dark;
+}
+.user-form .uf-age {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 12px;
+  border: 1px solid var(--border, #252b33);
+  border-radius: 8px;
+  background: var(--bg-panel-dark, #0a0e13);
+  font-size: 13px;
+}
+.user-form .uf-age span {
+  margin-left: auto;
+  color: var(--muted, #9299a3);
+}
+.user-form .uf-check,
+.user-form .uf-role {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  cursor: pointer;
+}
+.user-form input[type='checkbox'] {
+  accent-color: var(--red, #ff3028);
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+.user-form .uf-guardian {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px;
+  border: 1px solid var(--border, #252b33);
+  border-radius: 9px;
+  background: var(--bg-panel-dark, #0a0e13);
+}
+.user-form h3 {
+  font-size: 14px;
+  margin: 0;
+  font-weight: 650;
+}
+.user-form .uf-roles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 9px;
+}
+.user-form .uf-role {
+  padding: 12px;
+  border: 1px solid var(--border, #252b33);
+  border-radius: 8px;
+  background: var(--bg-panel-dark, #0a0e13);
+}
+.user-form .uf-role:has(input:checked) {
+  border-color: #ff302870;
+  background: #ff30280a;
+}
+.user-form .uf-permissions h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.user-form .uf-permissions h3 svg {
+  color: var(--red, #ff3028);
+}
+.user-form .uf-notice,
+.user-form .uf-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 15px;
+  border-radius: 9px;
+  border: 1px solid #60a5fa35;
+  background: #60a5fa0b;
+  font-size: 14px;
+}
+.user-form .uf-notice > svg {
+  color: #60a5fa;
+  flex-shrink: 0;
+}
+.user-form .uf-notice p {
+  margin-top: 5px;
+}
+.user-form .uf-error {
+  border-color: #ef444455;
+  background: #ef444410;
+  color: #fca5a5;
+}
+.user-form .uf-error svg {
+  flex-shrink: 0;
+}
+.user-form .uf-help svg {
+  vertical-align: middle;
+  margin-right: 4px;
+}
+.user-form .uf-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 0;
+  border-top: 1px solid var(--border, #252b33);
+}
+.user-form .uf-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.user-form [aria-invalid='true'] {
+  border-color: #ef4444;
+}
+.user-form fieldset:disabled input,
+.user-form fieldset:disabled select {
+  cursor: default;
+  opacity: 0.8;
+}
+.user-form .uf-spinner {
+  animation: uf-spin 0.8s linear infinite;
+}
+@keyframes uf-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (max-width: 600px) {
+  .user-form {
+    gap: 14px;
+  }
+  .user-form .uf-grid {
+    grid-template-columns: 1fr;
+  }
+  .user-form .uf-section,
+  .user-form .uf-header {
+    padding: 14px;
+  }
+  .user-form .uf-actions {
+    flex-wrap: wrap;
+  }
+  .user-form .uf-actions button {
+    flex: 1;
+  }
+  .user-form .uf-age span {
+    margin-left: 0;
+    width: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .user-form .uf-spinner {
+    animation: none;
+  }
+}

@@ -1,0 +1,97 @@
+.calendar-toolbar,
+.calendar-modes {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 8px 0;
+}
+
+.calendar-toolbar strong {
+  margin-left: auto;
+  text-transform: capitalize;
+  font-size: 14px;
+}
+
+.calendar button {
+  padding: 6px;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 1px;
+}
+
+.calendar-grid small {
+  text-align: center;
+  padding: 9px 0;
+  color: var(--muted);
+}
+
+.calendar-grid button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-width: 0;
+  min-height: 43px;
+  border-radius: 2px;
+}
+
+.calendar-grid .selected,
+.calendar .active {
+  border-color: var(--red);
+  color: var(--red);
+  background: #2b1215;
+}
+
+.calendar-grid .muted:not(.selected) {
+  color: #555b64;
+}
+
+.calendar-day-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 6px;
+}
+
+.calendar-day-dots > i {
+  display: block;
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+  border-radius: 50%;
+}
+
+.calendar-event-dot {
+  background: var(--red, #ff3028);
+}
+
+.calendar-attendance-dot {
+  background: #f88716;
+}
+
+.calendar button:focus-visible {
+  outline: 2px solid var(--red, #ff3028);
+  outline-offset: -2px;
+}
+
+@media (max-width: 600px) {
+  .calendar-grid button {
+    min-height: 44px;
+    padding: 4px 2px;
+  }
+
+  .calendar-toolbar strong {
+    font-size: 12px;
+  }
+
+  .calendar-toolbar button,
+  .calendar-modes button {
+    min-height: 36px;
+  }
+}
