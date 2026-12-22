@@ -1,0 +1,436 @@
+@media (max-width: 1024px) {
+  .form-row-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .main {
+    padding: 10px;
+  }
+
+  .page-container {
+    gap: var(--space-md);
+  }
+
+  .page-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .page-header h1 {
+    font-size: var(--font-size-xl);
+  }
+
+  .page-actions {
+    width: 100%;
+  }
+
+  .form-row,
+  .form-row-3 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .table-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .table-filters {
+    width: 100%;
+  }
+
+  .data-table th,
+  .data-table td {
+    padding: 10px 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .form-actions {
+    flex-direction: column-reverse;
+  }
+
+  .form-actions > button,
+  .form-actions > .button {
+    width: 100%;
+  }
+
+  .table-pagination {
+    justify-content: center;
+  }
+}
+
+/* Menu dotykowe — ten sam warunek co compactQuery w Sidebar. */
+@media screen and (max-width: 760px),
+  screen and (pointer: coarse) and (max-width: 1366px) {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-block: 16px calc(16px + env(safe-area-inset-bottom));
+    --edge-x: max(12px, env(safe-area-inset-left), env(safe-area-inset-right));
+    --edge-y: max(12px, env(safe-area-inset-top), env(safe-area-inset-bottom));
+  }
+  .layout {
+    flex-direction: column;
+    min-height: 100dvh;
+  }
+  .layout > .main {
+    padding: clamp(12px, 2vw, 24px) max(clamp(12px, 2vw, 24px), var(--edge-x))
+      calc(20px + env(safe-area-inset-bottom));
+    width: 100%;
+    min-width: 0;
+  }
+  .main > *,
+  .main .panel,
+  .main :is(.form-group, .dropdown, .page-header, .page-actions) {
+    min-width: 0;
+  }
+  .main :is(h1, h2, h3, h4),
+  .dialog-title,
+  .toast {
+    overflow-wrap: anywhere;
+  }
+  body .login-page {
+    min-height: 100dvh;
+    padding-inline: max(16px, var(--edge-x));
+    padding-block: max(20px, var(--edge-y));
+  }
+  body
+    :is(
+      input:not(
+        [type='checkbox'],
+        [type='radio'],
+        [type='range'],
+        [type='file'],
+        [type='color'],
+        [type='hidden']
+      ),
+      textarea,
+      select
+    ) {
+    font-size: 16px;
+    min-width: 0;
+    max-width: 100%;
+    scroll-margin-block: 16px;
+  }
+  body
+    :is(
+      .form-input,
+      .form-select,
+      .dropdown-trigger,
+      .dropdown-option,
+      .btn,
+      .dialog-confirm,
+      .dialog-cancel,
+      .login-submit,
+      .wh-buttons button,
+      .attendance-wizard-footer button
+    ) {
+    min-height: 44px;
+  }
+  :is(button, a, input, select, textarea, summary) {
+    touch-action: manipulation;
+  }
+  .main
+    :is(
+      .table-wrapper,
+      .audit-table-wrap,
+      .equipment-assigned-table-wrapper,
+      .equipment-history-table-wrapper,
+      .wh-scroll,
+      .files-table-wrap,
+      .event-list-table-wrapper,
+      .youth-results-table-wrap,
+      .calendar-week-scroll,
+      .calendar-month-scroll
+    ) {
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+  }
+  body
+    :is(
+      .dialog,
+      .files-dialog,
+      .calendar-details-dialog,
+      .event-details-members-dialog,
+      .youth-forum-dialog,
+      .youth-surveys-dialog,
+      .youth-announcements-dialog,
+      .equipment-export-dialog,
+      .members-export-dialog,
+      .attendance-export-dialog,
+      .attendance-wizard-confirmation-dialog
+    ) {
+    max-width: calc(100vw - 2 * var(--edge-x));
+    max-height: calc(100dvh - 2 * var(--edge-y));
+    overscroll-behavior: contain;
+  }
+  body
+    :is(
+      .youth-forum-overlay,
+      .youth-surveys-overlay,
+      .youth-announcements-overlay,
+      .equipment-export-overlay,
+      .members-export-overlay,
+      .attendance-export-overlay
+    ) {
+    padding: var(--edge-y) var(--edge-x);
+  }
+  body .toast {
+    right: var(--edge-x);
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    max-width: calc(100vw - 2 * var(--edge-x));
+  }
+  .main
+    :is(
+      .users-toolbar,
+      .users-actions,
+      .members-pagination,
+      .audit-pagination,
+      .event-list-pagination,
+      .equipment-assigned-pagination,
+      .equipment-history-pagination,
+      .files-toolbar-actions,
+      .events-header-actions,
+      .equipment-header-actions,
+      .permission-selector__actions,
+      .youth-forum-dialog-actions
+    ) {
+    flex-wrap: wrap;
+  }
+  .main
+    :is(
+      .permissions-tabs,
+      .members-tabs,
+      .equipment-detail-tabs,
+      .event-list-tabs,
+      .youth-results-tabs,
+      .youth-announcements-tabs,
+      .youth-surveys-builder-tabs,
+      .calendar-view-switch
+    ) {
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+  .main
+    :is(
+      .permissions-tabs,
+      .members-tabs,
+      .equipment-detail-tabs,
+      .event-list-tabs,
+      .youth-results-tabs,
+      .youth-announcements-tabs,
+      .youth-surveys-builder-tabs,
+      .calendar-view-switch
+    )
+    button {
+    min-height: 44px;
+    white-space: normal;
+    line-height: 1.3;
+  }
+  .main
+    :is(.files-icon-button, .calendar-nav-button, .youth-forum-icon-button) {
+    min-width: 40px;
+    min-height: 40px;
+  }
+}
+@media screen and (max-width: 600px) {
+  .main
+    :is(
+      .users-filters,
+      .permissions-filters,
+      .members-filters,
+      .audit-filters,
+      .equipment-assigned-filters,
+      .equipment-history-filters,
+      .files-toolbar-filters,
+      .event-list-filters,
+      .event-participants-filters
+    ) {
+    grid-template-columns: minmax(0, 1fr);
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .main
+    :is(
+      .users-filters,
+      .permissions-filters,
+      .members-filters,
+      .audit-filters,
+      .files-toolbar-filters
+    )
+    > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .main
+    :is(
+      .permissions-tabs,
+      .members-tabs,
+      .equipment-detail-tabs,
+      .event-list-tabs,
+      .youth-results-tabs,
+      .youth-announcements-tabs,
+      .youth-surveys-builder-tabs
+    ) {
+    flex-wrap: wrap;
+  }
+  .main
+    :is(
+      .permissions-tabs,
+      .members-tabs,
+      .equipment-detail-tabs,
+      .event-list-tabs,
+      .youth-results-tabs,
+      .youth-announcements-tabs,
+      .youth-surveys-builder-tabs
+    )
+    button {
+    flex: 1 1 124px;
+  }
+  .main .files-table :is(tbody, tr, td) {
+    display: block;
+    width: 100%;
+    min-width: 0;
+  }
+  .main .files-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .main .files-table tr {
+    padding: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .main .files-table tbody td {
+    border: 0;
+    padding: 0;
+    width: 100%;
+  }
+  .main .files-table tbody :is(.files-col-size, .files-col-date) {
+    display: none;
+  }
+  .main .files-table .files-entry-title {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .main .files-table .files-entry-actions {
+    margin-top: 10px;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .main .files-table .files-icon-button {
+    width: 44px;
+    height: 44px;
+  }
+  .main .files-table .files-entry-button {
+    width: 100%;
+    max-width: 100%;
+  }
+  .main .files-table {
+    table-layout: fixed;
+  }
+}
+@media screen and (max-height: 520px) and (orientation: landscape) {
+  body .dialog[open] {
+    overflow-y: auto;
+  }
+  body .dialog .dialog-footer {
+    flex-shrink: 0;
+  }
+}
+@media screen and (max-width: 600px) {
+  .main .files-entry-actions .files-optional-action {
+    display: inline-flex;
+  }
+  .main .files-table tbody td:last-child {
+    width: 100%;
+  }
+}
+
+@media screen and (max-width: 760px),
+  screen and (pointer: coarse) and (max-width: 800px) {
+  .main .home-dashboard {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .main .home-heading {
+    gap: 8px;
+    padding: 0;
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .main .home-heading h1 {
+    font-size: 25px;
+  }
+  .main .home-header-info {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 44px;
+    gap: 8px;
+  }
+  .main .home-header-info > .home-today-card {
+    min-width: 0;
+    padding: 10px;
+    gap: 8px;
+  }
+  .main .home-live-clock {
+    font-size: 17px;
+    padding-left: 8px;
+  }
+  .main .home-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .main .home-stat {
+    padding: 12px;
+    grid-template-columns: 38px minmax(0, 1fr);
+    gap: 8px;
+  }
+  .main .home-stat .home-icon {
+    width: 38px;
+    height: 38px;
+  }
+  .main .home-stat .home-icon svg {
+    width: 22px;
+    height: 22px;
+  }
+  .main .home-stat-top {
+    grid-row: 1;
+    align-self: center;
+  }
+  .main .home-stat b {
+    grid-row: 1;
+    align-self: center;
+    font-size: 22px;
+    overflow-wrap: anywhere;
+    padding-right: 10px;
+  }
+  .main .home-stat strong,
+  .main .home-stat .home-muted {
+    grid-column: 1/-1;
+    padding-right: 0;
+    font-size: 12px;
+  }
+  .main .home-stat-top > svg {
+    top: 10px;
+    right: 8px;
+    width: 14px;
+  }
+  .main .home-stat:only-child {
+    grid-column: 1/-1;
+  }
+}
+@media screen and (max-width: 359px) {
+  .main .home-today-card > svg,
+  .main .home-stat-top > svg {
+    display: none;
+  }
+  .main .home-stat {
+    padding: 9px;
+  }
+}

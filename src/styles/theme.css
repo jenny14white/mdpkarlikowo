@@ -1,0 +1,99 @@
+:root {
+  font-family: Roboto, Arial, sans-serif;
+  font-size: 13px;
+  color-scheme: dark;
+
+  --font-family: Roboto, Arial, sans-serif;
+  --font-size-xs: 10px;
+  --font-size-sm: 12px;
+  --font-size-base: 13px;
+  --font-size-md: 14px;
+  --font-size-lg: 16px;
+  --font-size-xl: 20px;
+  --font-size-2xl: 24px;
+  --font-size-3xl: 32px;
+
+  --bg: #080b0f;
+  --bg-sidebar: #0b1016;
+  --bg-panel: #10151b;
+  --bg-panel-dark: #0a0e13;
+  --bg-input: #151b23;
+  --bg-hover: #181e26;
+  --bg-active: #251416;
+  --bg-overlay: rgba(0, 0, 0, 0.75);
+
+  --text: #edf0f4;
+  --text-secondary: #d5d9df;
+  --text-white: #ffffff;
+  --muted: #9299a3;
+  --text-disabled: #59616c;
+
+  --red: #ff3028;
+  --red-hover: #ff6559;
+  --red-dark: #a5352c;
+  --red-soft: rgba(255, 48, 40, 0.1);
+
+  --border: #252b33;
+  --border-hover: #3b444f;
+  --border-active: #a5352c;
+
+  --success: #22c55e;
+  --success-dark: #247c48;
+  --success-soft: rgba(34, 197, 94, 0.12);
+
+  --warning: #ffb800;
+  --warning-dark: #b88600;
+  --warning-soft: rgba(255, 184, 0, 0.12);
+
+  --danger: #ef4444;
+  --danger-dark: #ae2222;
+  --danger-soft: rgba(239, 68, 68, 0.12);
+
+  --info: #3b82f6;
+  --info-dark: #1d4ed8;
+  --info-soft: rgba(59, 130, 246, 0.12);
+
+  --radius-sm: 4px;
+  --radius-md: 5px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-full: 9999px;
+
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-lg: 16px;
+  --space-xl: 20px;
+  --space-2xl: 24px;
+  --space-3xl: 32px;
+
+  --shadow-sm: 0 2px 8px #0002;
+  --shadow-md: 0 4px 16px #0004;
+  --shadow-lg: 0 8px 32px #0006;
+  --shadow-red: 0 0 20px rgba(255, 48, 40, 0.12);
+
+  --gradient-panel: linear-gradient(
+    145deg,
+    var(--bg-panel),
+    var(--bg-panel-dark)
+  );
+
+  --gradient-main: radial-gradient(
+    ellipse at top left,
+    #11171e 0,
+    transparent 45%
+  );
+
+  --transition-fast: 120ms ease;
+  --transition-normal: 200ms ease;
+  --transition-slow: 300ms ease;
+
+  --z-dropdown: 100;
+  --z-sidebar: 200;
+  --z-overlay: 900;
+  --z-dialog: 1000;
+  --z-toast: 1100;
+
+  color: var(--text);
+  background: var(--bg);
+}

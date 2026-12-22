@@ -1,0 +1,123 @@
+button,
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 8px 11px;
+  background: var(--bg-panel);
+  color: var(--text-secondary);
+  cursor: pointer;
+  text-decoration: none;
+}
+
+button:hover,
+.button:hover {
+  border-color: var(--red-dark);
+  color: var(--text-white);
+}
+
+button:disabled,
+.button[aria-disabled="true"] {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btn {
+  min-height: 36px;
+  font-weight: 500;
+  transition:
+    background var(--transition-normal),
+    border-color var(--transition-normal),
+    color var(--transition-normal);
+}
+
+.btn-primary {
+  background: var(--red-dark);
+  border-color: var(--red-dark);
+  color: var(--text-white);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: #c82c25;
+  border-color: var(--red);
+}
+
+.btn-secondary {
+  background: var(--bg-panel);
+  border-color: var(--border);
+  color: var(--text-secondary);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: var(--bg-hover);
+  border-color: var(--border-hover);
+}
+
+.btn-success {
+  background: var(--success-dark);
+  border-color: var(--success-dark);
+  color: var(--text-white);
+}
+
+.btn-success:hover:not(:disabled) {
+  background: #2d9457;
+  border-color: var(--success);
+}
+
+.btn-warning {
+  background: var(--warning);
+  border-color: var(--warning);
+  color: #161616;
+}
+
+.btn-warning:hover:not(:disabled) {
+  background: #ffc533;
+  border-color: #ffc533;
+  color: #161616;
+}
+
+.btn-danger {
+  background: var(--danger-dark);
+  border-color: var(--danger-dark);
+  color: var(--text-white);
+}
+
+.btn-danger:hover:not(:disabled) {
+  background: #c52b2b;
+  border-color: var(--danger);
+}
+
+.btn-outline {
+  background: transparent;
+  border-color: var(--border);
+}
+
+.btn-ghost {
+  background: transparent;
+  border-color: transparent;
+}
+
+.btn-icon {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+}
+
+.btn-sm {
+  min-height: 28px;
+  padding: 5px 9px;
+  font-size: var(--font-size-sm);
+}
+
+.btn-lg {
+  min-height: 44px;
+  padding: 12px 18px;
+  font-size: var(--font-size-md);
+}
+
+.btn-block {
+  width: 100%;
+}
