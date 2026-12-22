@@ -1,0 +1,25 @@
+.member-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.member-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 13px;
+}
+
+.member-form textarea {
+  width: 100%;
+  min-height: 90px;
+  resize: vertical;
+}
+
+.member-form-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}

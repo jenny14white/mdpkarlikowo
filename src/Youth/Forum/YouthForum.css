@@ -1,0 +1,842 @@
+.youth-forum-page {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+  width: 100%;
+}
+
+.youth-forum-page .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+
+.youth-forum-toolbar {
+  display: grid;
+  gap: 14px;
+  padding: 15px;
+  min-width: 0;
+}
+
+.youth-forum-toolbar-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.youth-forum-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1 1 240px;
+  min-width: 0;
+  min-height: 41px;
+  padding: 0 12px;
+  border: 1px solid var(--border, #30323a);
+  border-radius: 6px;
+  background: var(--bg-panel-dark, #13151a);
+  color: var(--muted, #a0a7b0);
+}
+
+.youth-forum-search:focus-within {
+  border-color: var(--red, #ff3028);
+}
+
+.youth-forum-search input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  padding: 9px 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text, #e5e7eb);
+  font: inherit;
+  font-size: 13px;
+}
+
+.youth-forum-search input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.youth-forum-search > svg {
+  flex-shrink: 0;
+}
+
+.youth-forum-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.youth-forum-filters {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 13px;
+  border-top: 1px solid var(--border, #30323a);
+}
+
+.youth-forum-filter-buttons {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.youth-forum-filter {
+  padding: 8px 13px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--muted, #a0a7b0);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.youth-forum-filter.active {
+  color: var(--red, #ff3028);
+  background: rgba(255, 48, 40, 0.07);
+  border-color: rgba(255, 48, 40, 0.25);
+}
+
+.youth-forum-filter:hover:not(.active) {
+  background: var(--bg-hover, #23252c);
+}
+
+.youth-forum-selects {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.youth-forum-selects select,
+.youth-forum-field select,
+.youth-forum-field input:not([type='checkbox']),
+.youth-forum-field textarea {
+  min-width: 0;
+  min-height: 40px;
+  padding: 10px 12px;
+  border: 1px solid var(--border, #30323a);
+  border-radius: 6px;
+  outline: none;
+  background: var(--bg-panel-dark, #13151a);
+  color: var(--text, #e5e7eb);
+  font: inherit;
+  font-size: 12px;
+  box-sizing: border-box;
+  color-scheme: dark;
+}
+
+.youth-forum-selects select:focus,
+.youth-forum-field select:focus,
+.youth-forum-field input:focus,
+.youth-forum-field textarea:focus {
+  border-color: var(--red, #ff3028);
+}
+
+.youth-forum-thread-list {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+
+.youth-forum-thread-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 15px;
+  padding: 17px;
+  min-width: 0;
+  border: 1px solid var(--border, #30323a);
+  border-radius: 8px;
+  background: var(--bg-panel, #17191f);
+  transition: border-color 0.15s;
+}
+
+.youth-forum-thread-card:hover {
+  border-color: rgba(255, 48, 40, 0.35);
+}
+
+.youth-forum-thread-card.is-pinned {
+  border-left: 3px solid var(--red, #ff3028);
+  border-color: rgba(255, 48, 40, 0.35);
+}
+
+.youth-forum-thread-card.is-archived {
+  opacity: 0.8;
+}
+
+.youth-forum-avatar {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 48, 40, 0.2);
+  border-radius: 50%;
+  background: rgba(255, 48, 40, 0.07);
+  color: var(--red, #ff3028);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  user-select: none;
+}
+
+.youth-forum-avatar.is-management {
+  color: #e4b46c;
+  border-color: rgba(228, 180, 108, 0.25);
+  background: rgba(228, 180, 108, 0.08);
+}
+
+.youth-forum-avatar.is-small {
+  width: 32px;
+  height: 32px;
+  font-size: 11px;
+}
+
+.youth-forum-thread-main {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+
+.youth-forum-thread-title {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.youth-forum-thread-title:hover {
+  color: var(--red, #ff3028);
+}
+
+.youth-forum-thread-preview {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  margin: 0;
+  color: var(--muted, #a0a7b0);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.youth-forum-badges {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.youth-forum-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px;
+  border: 1px solid var(--border, #30323a);
+  border-radius: 4px;
+  background: var(--bg-panel-dark, #13151a);
+  color: var(--muted, #a0a7b0);
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.youth-forum-badge.is-open {
+  color: #80c99b;
+  background: rgba(76, 175, 110, 0.07);
+  border-color: rgba(76, 175, 110, 0.22);
+}
+
+.youth-forum-badge.is-closed {
+  color: #e4b46c;
+  background: rgba(228, 180, 108, 0.07);
+  border-color: rgba(228, 180, 108, 0.22);
+}
+
+.youth-forum-badge.is-pinned {
+  color: #ff7770;
+  background: rgba(255, 48, 40, 0.07);
+  border-color: rgba(255, 48, 40, 0.22);
+}
+
+.youth-forum-badge.is-management {
+  color: #e4b46c;
+  border-color: rgba(228, 180, 108, 0.25);
+}
+
+.youth-forum-thread-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 15px;
+  color: var(--muted, #a0a7b0);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.youth-forum-thread-meta > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.youth-forum-thread-meta svg {
+  flex-shrink: 0;
+}
+
+.youth-forum-thread-meta strong {
+  color: var(--text, #e5e7eb);
+  font-weight: 500;
+}
+
+.youth-forum-thread-side {
+  display: grid;
+  justify-items: end;
+  align-content: start;
+  gap: 12px;
+}
+
+.youth-forum-thread-count {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 10px;
+  border: 1px solid var(--border, #30323a);
+  border-radius: 6px;
+  background: var(--bg-panel-dark, #13151a);
+  color: var(--muted, #a0a7b0);
+  font-size: 11px;
+}
+
+.youth-forum-thread-count strong {
+  color: var(--text, #e5e7eb);
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.youth-forum-thread-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.youth-forum-icon-button {
+  display: inline-grid;
+  place-items: center;
+  width: 33px;
+  height: 33px;
+  flex-shrink: 0;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--muted, #a0a7b0);
+  cursor: pointer;
+}
+
+.youth-forum-icon-button:hover:not(:disabled) {
+  color: var(--text, #e5e7eb);
+  border-color: var(--border, #30323a);
+  background: var(--bg-hover, #23252c);
+}
+
+.youth-forum-icon-button.is-danger:hover:not(:disabled) {
+  color: var(--red, #ff3028);
+  border-color: rgba(255, 48, 40, 0.25);
+  background: rgba(255, 48, 40, 0.08);
+}
+
+.youth-forum-muted {
+  margin: 0;
+  color: var(--muted, #a0a7b0);
+  font-size: 12px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.youth-forum-notice,
+.youth-forum-error,
+.youth-forum-warning {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 13px;
+  border: 1px solid;
+  border-radius: 6px;
+  font-size: 12px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.youth-forum-notice {
+  align-items: center;
+  color: #80c99b;
+  background: rgba(76, 175, 110, 0.06);
+  border-color: rgba(76, 175, 110, 0.25);
+}
+
+.youth-forum-error {
+  color: #ff8984;
+  background: rgba(255, 48, 40, 0.06);
+  border-color: rgba(255, 48, 40, 0.25);
+}
+
+.youth-forum-warning {
+  color: #e4b46c;
+  background: rgba(228, 180, 108, 0.06);
+  border-color: rgba(228, 180, 108, 0.25);
+}
+
+.youth-forum-notice > span,
+.youth-forum-error > span,
+.youth-forum-warning > span {
+  flex: 1;
+  min-width: 0;
+}
+
+.youth-forum-notice > svg,
+.youth-forum-error > svg,
+.youth-forum-warning > svg {
+  flex-shrink: 0;
+}
+
+.youth-forum-load-more {
+  display: flex;
+  justify-content: center;
+  padding: 10px;
+}
+
+.youth-forum-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  overflow-y: auto;
+  background: rgba(0, 0, 0, 0.74);
+  backdrop-filter: blur(3px);
+}
+
+.youth-forum-dialog {
+  display: grid;
+  gap: 17px;
+  width: min(100%, 550px);
+  max-height: calc(100dvh - 40px);
+  min-width: 0;
+  padding: 20px;
+  overflow-y: auto;
+  border: 1px solid var(--border, #30323a);
+  border-radius: 10px;
+  background: var(--bg-panel, #17191f);
+  box-shadow: 0 20px 70px rgba(0, 0, 0, 0.4);
+  box-sizing: border-box;
+}
+
+.youth-forum-dialog.is-wide {
+  width: min(100%, 850px);
+}
+
+.youth-forum-dialog.is-thread {
+  width: min(100%, 1000px);
+}
+
+.youth-forum-dialog-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border, #30323a);
+}
+
+.youth-forum-dialog-heading h2 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.youth-forum-dialog-heading h2 svg {
+  color: var(--red, #ff3028);
+  flex-shrink: 0;
+}
+
+.youth-forum-dialog-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border, #30323a);
+}
+
+.youth-forum-form {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+
+.youth-forum-field {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.youth-forum-field > label {
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.youth-forum-field input,
+.youth-forum-field textarea,
+.youth-forum-field select {
+  width: 100%;
+  font-size: 13px;
+}
+
+.youth-forum-field textarea {
+  min-height: 110px;
+  resize: vertical;
+  line-height: 1.8;
+}
+
+.youth-forum-field small {
+  color: var(--muted, #a0a7b0);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.youth-forum-counter {
+  justify-self: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.youth-forum-post {
+  display: grid;
+  gap: 15px;
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid var(--border, #30323a);
+  border-radius: 7px;
+  background: var(--bg-panel-dark, #13151a);
+}
+
+.youth-forum-post.is-original {
+  border-left: 3px solid var(--red, #ff3028);
+}
+
+.youth-forum-post-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.youth-forum-author {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+
+.youth-forum-author-info {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+
+.youth-forum-author-info strong {
+  font-size: 13px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.youth-forum-author-info small {
+  color: var(--muted, #a0a7b0);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.youth-forum-post-content {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.youth-forum-post-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border, #30323a);
+}
+
+.youth-forum-post-footer small {
+  color: var(--muted, #a0a7b0);
+  font-size: 10px;
+}
+
+.youth-forum-discussion-title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.youth-forum-replies {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+
+.youth-forum-reply-editor {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--border, #30323a);
+  border-radius: 7px;
+  background: var(--bg-panel-dark, #13151a);
+}
+
+.youth-forum-reply-editor h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.youth-forum-reply-editor textarea {
+  min-height: 120px;
+}
+
+.youth-forum-reply-editor-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.youth-forum-moderation-list {
+  display: grid;
+  gap: 12px;
+}
+
+.youth-forum-report-card {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  padding: 15px;
+  border: 1px solid var(--border, #30323a);
+  border-radius: 7px;
+  background: var(--bg-panel-dark, #13151a);
+}
+
+.youth-forum-report-card h3 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.youth-forum-report-meta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.youth-forum-report-meta > div {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+
+.youth-forum-report-meta small {
+  color: var(--muted, #a0a7b0);
+  font-size: 11px;
+}
+
+.youth-forum-report-meta strong {
+  font-size: 12px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.youth-forum-report-reason {
+  padding: 12px;
+  border: 1px solid var(--border, #30323a);
+  border-radius: 6px;
+  background: var(--bg-panel, #17191f);
+  font-size: 13px;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.youth-forum-page button:disabled,
+.youth-forum-page select:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.youth-forum-page button:focus-visible,
+.youth-forum-page a:focus-visible {
+  outline: 2px solid var(--red, #ff3028);
+  outline-offset: 3px;
+}
+
+@media (max-width: 900px) {
+  .youth-forum-thread-card {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .youth-forum-thread-side {
+    grid-column: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 700px) {
+  .youth-forum-toolbar {
+    padding: 12px;
+  }
+
+  .youth-forum-actions {
+    width: 100%;
+  }
+
+  .youth-forum-actions .btn:last-child {
+    flex: 1;
+  }
+
+  .youth-forum-selects {
+    width: 100%;
+  }
+
+  .youth-forum-selects select {
+    flex: 1 1 140px;
+  }
+
+  .youth-forum-thread-card {
+    padding: 13px;
+    gap: 11px;
+  }
+
+  .youth-forum-avatar {
+    width: 38px;
+    height: 38px;
+    font-size: 12px;
+  }
+
+  .youth-forum-thread-title {
+    font-size: 14px;
+  }
+
+  .youth-forum-overlay {
+    padding: 10px;
+  }
+
+  .youth-forum-dialog {
+    max-height: calc(100dvh - 20px);
+    padding: 14px;
+  }
+
+  .youth-forum-dialog-heading h2 {
+    font-size: 16px;
+  }
+
+  .youth-forum-dialog-actions .btn {
+    flex: 1 1 auto;
+  }
+
+  .youth-forum-post {
+    padding: 13px;
+  }
+
+  .youth-forum-discussion-title {
+    font-size: 18px;
+  }
+
+  .youth-forum-field input,
+  .youth-forum-field textarea,
+  .youth-forum-field select,
+  .youth-forum-selects select {
+    font-size: 16px;
+  }
+
+  .youth-forum-report-meta {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 420px) {
+  .youth-forum-thread-side {
+    grid-column: 1 / -1;
+    padding-top: 10px;
+    border-top: 1px solid var(--border, #30323a);
+  }
+
+  .youth-forum-thread-meta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .youth-forum-post-content {
+    font-size: 13px;
+  }
+
+  .youth-forum-reply-editor-footer .btn {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .youth-forum-thread-card {
+    transition: none;
+  }
+}
