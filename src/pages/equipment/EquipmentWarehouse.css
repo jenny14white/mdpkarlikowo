@@ -1,0 +1,115 @@
+.wh {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+}
+.wh-bar,
+.wh button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.wh-bar {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.wh h2 {
+  margin: 0 0 5px;
+  font-size: 20px;
+}
+.wh span,
+.wh thead,
+.wh p {
+  color: var(--eq-muted);
+  font-size: 14px;
+}
+.wh input,
+.wh button {
+  font: inherit;
+  color: inherit;
+  border-radius: 9px;
+}
+.wh input {
+  background: var(--eq-input);
+  border: 1px solid var(--eq-border);
+  padding: 11px;
+  min-width: 0;
+}
+.wh button {
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  text-align: left;
+  padding: 6px 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.wh .wh-primary {
+  background: #bd2424;
+  color: white;
+  padding: 11px 16px;
+}
+.wh :disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.wh-scroll {
+  overflow: auto;
+  border: 1px solid var(--eq-border);
+  border-radius: 12px;
+}
+.wh table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 14px;
+}
+.wh td,
+.wh th {
+  padding: 10px 14px;
+  overflow-wrap: anywhere;
+}
+.wh tr + tr,
+.wh tbody {
+  border-top: 1px solid var(--eq-border);
+}
+.wh tr > :last-child:not([colspan]) {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+.wh-main {
+  cursor: pointer;
+}
+.wh-main:hover,
+.wh thead {
+  background: var(--eq-hover);
+}
+.wh-main svg {
+  flex: none;
+  color: var(--eq-muted);
+}
+.wh-detail {
+  background: var(--eq-input);
+}
+.wh-detail th {
+  font-weight: 500;
+}
+.wh-detail button {
+  color: var(--eq-blue);
+}
+@media (max-width: 600px) {
+  .wh td,
+  .wh th {
+    padding: 9px 5px;
+  }
+  .wh table {
+    font-size: 12px;
+  }
+  .wh thead {
+    font-size: 11px;
+  }
+  .wh-main button {
+    gap: 2px;
+  }
+}

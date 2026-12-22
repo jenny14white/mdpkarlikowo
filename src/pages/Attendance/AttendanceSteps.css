@@ -1,0 +1,435 @@
+.attendance-page .attendance-wizard {
+  --aw-border: var(--border, #272e36);
+  --aw-bg: var(--bg-panel, #10151b);
+  --aw-muted: var(--muted, #a1aab5);
+  --aw-in: var(--bg-input, #171d25);
+  max-width: 1080px;
+  gap: 16px;
+  margin-inline: auto;
+}
+.attendance-wizard .attendance-wizard-header {
+  padding: 10px 16px;
+  gap: 10px;
+}
+.attendance-wizard .attendance-wizard-panel {
+  gap: 12px;
+}
+.attendance-wizard .attendance-wizard-panel-content {
+  gap: 10px;
+}
+.aw-card,
+.aw-extra,
+.aw-mark,
+.aw-person,
+.aw-tools,
+.aw-controls {
+  box-sizing: border-box;
+  min-width: 0;
+}
+.aw-card {
+  border: 1px solid var(--aw-border);
+  border-radius: 12px;
+  background: var(--aw-bg);
+  color: var(--text);
+  overflow: clip;
+}
+.aw-head,
+.aw-head h2,
+.aw-actions,
+.aw-all,
+.aw-person,
+.aw-tools,
+.aw-search,
+.aw-status,
+.aw-actions button,
+.aw-status button,
+.aw-pages,
+.attendance-participants-event-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.aw-head {
+  justify-content: space-between;
+  padding: 18px 22px;
+  flex-wrap: wrap;
+}
+.aw-head h2 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 650;
+}
+.aw-head h2 svg {
+  color: #ff625b;
+}
+.aw-head span {
+  font-size: 13px;
+  color: #65dba0;
+  font-weight: 600;
+}
+.aw-tools {
+  padding: 12px 22px;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--aw-border);
+  gap: 10px 18px;
+}
+.aw-search {
+  flex: 1 1 200px;
+  min-width: 0;
+  border: 1px solid var(--aw-border);
+  background: var(--aw-in);
+  border-radius: 8px;
+  color: var(--aw-muted);
+  padding: 0 12px;
+}
+.aw-search input {
+  border: 0;
+  background: none;
+  color: var(--text);
+  min-width: 0;
+  width: 100%;
+  height: 40px;
+  font: inherit;
+  font-size: 14px;
+  outline: none;
+}
+.aw-search:focus-within {
+  border-color: #ff675f;
+}
+.aw-hint,
+.aw-extra summary,
+.aw-link,
+.aw-note summary,
+.aw-actions,
+.aw-all,
+.aw-card small {
+  color: var(--aw-muted);
+  font-size: 13px;
+  line-height: 1.55;
+}
+.attendance-wizard .aw-hint {
+  margin: 0;
+  padding: 4px 12px;
+}
+.aw-extra summary,
+.aw-link,
+.aw-note summary,
+.aw-person,
+.aw-all,
+.aw-actions button,
+.aw-status button {
+  cursor: pointer;
+}
+.aw-extra summary,
+.aw-link {
+  color: var(--text);
+  font-weight: 500;
+  min-height: 34px;
+  align-content: center;
+}
+.aw-link {
+  background: none;
+  border: none;
+  padding: 0;
+}
+.aw-tools .aw-extra[open] {
+  flex: 1 0 100%;
+}
+.aw-extra[open] > summary {
+  margin-bottom: 10px;
+}
+.aw-extra summary::marker,
+.aw-note summary::marker {
+  color: var(--aw-muted);
+}
+.aw-controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.aw-controls label {
+  font-size: 13px;
+  color: var(--aw-muted);
+}
+.aw-controls select,
+.aw-actions button,
+.aw-status button {
+  color: var(--text);
+  background: var(--aw-in);
+  border: 1px solid var(--aw-border);
+  font: inherit;
+  font-size: 13px;
+  min-height: 38px;
+  border-radius: 7px;
+  padding: 7px 12px;
+}
+.aw-controls select {
+  display: block;
+  width: 100%;
+  margin-top: 5px;
+}
+.aw-actions {
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+.aw-actions button[aria-pressed='true'],
+.aw-person.chosen {
+  background: #22c55e0c;
+}
+.aw-people {
+  max-height: clamp(280px, 49dvh, 650px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.aw-all,
+.aw-person,
+.aw-mark {
+  border-top: 1px solid var(--aw-border);
+  padding: 13px 22px;
+  margin: 0;
+}
+.aw-all {
+  padding-block: 10px;
+  background: var(--bg, #0b0f14);
+}
+.aw-person:hover,
+.aw-actions button:hover,
+.aw-status button:hover {
+  background-color: var(--bg-hover, #1c232b);
+}
+.aw-all input,
+.aw-person input {
+  width: 17px;
+  height: 17px;
+  accent-color: #e6332b;
+  margin: 0;
+  flex: none;
+}
+.aw-avatar {
+  width: 34px;
+  height: 34px;
+  overflow: hidden;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--aw-in);
+  font-size: 12px;
+  color: var(--aw-muted);
+  flex: none;
+}
+.aw-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.aw-person strong,
+.aw-who strong {
+  font-size: 14px;
+  overflow-wrap: anywhere;
+  font-weight: 550;
+  flex: 1;
+}
+.aw-person > svg {
+  color: #4ade80;
+}
+.aw-meter {
+  height: 3px;
+  background: var(--aw-border);
+}
+.aw-meter i {
+  display: block;
+  height: 100%;
+  background: #32c880;
+  transition: width 0.25s ease;
+}
+.aw-mark {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6px 12px;
+}
+.aw-who {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+.aw-note {
+  grid-column: 1/-1;
+}
+.aw-note summary {
+  width: fit-content;
+  font-size: 12px;
+}
+.aw-note textarea {
+  margin-top: 6px;
+  width: 100%;
+}
+.aw-status {
+  gap: 6px;
+}
+.aw-status button {
+  gap: 6px;
+  justify-content: center;
+}
+.aw-status button[aria-pressed='true'] {
+  color: var(--tone);
+  border-color: var(--tone);
+  background: color-mix(in srgb, var(--tone) 10%, transparent);
+}
+.aw-status .present {
+  --tone: #4ade80;
+}
+.aw-status .absent {
+  --tone: #ff736b;
+}
+.aw-status .excused {
+  --tone: #fbbf24;
+}
+.aw-card button:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+.aw-card .attendance-participants-event-banner {
+  padding: 12px 22px;
+  color: var(--aw-muted);
+  font-size: 13px;
+}
+.attendance-participants-event-content {
+  display: grid;
+  gap: 4px;
+}
+.attendance-participants-event-content p {
+  margin: 0;
+}
+.attendance-wizard .attendance-form-fields > .aw-extra,
+.attendance-final-summary > .aw-extra {
+  padding: 12px 16px;
+  border: 1px solid var(--aw-border);
+  background: var(--aw-bg);
+  border-radius: 9px;
+}
+.attendance-wizard .attendance-form-fields .form-help,
+.attendance-wizard .attendance-final-readiness.ready,
+.attendance-wizard .attendance-final-heading,
+.attendance-wizard .attendance-final-event-information,
+.attendance-wizard .attendance-final-export-information {
+  display: none;
+}
+.attendance-wizard .attendance-final-summary {
+  gap: 12px;
+}
+.attendance-wizard
+  .attendance-final-bottom-information:not(
+    :has(.attendance-final-edit-information)
+  ) {
+  display: none;
+}
+.attendance-wizard .attendance-wizard-footer {
+  position: sticky;
+  bottom: 0;
+  background: var(--bg, #090d11);
+  z-index: 5;
+  padding: 12px 0;
+}
+.attendance-wizard .attendance-wizard-footer-center span {
+  font-size: 13px;
+}
+@keyframes aw-in {
+  from {
+    opacity: 0;
+    transform: translateX(var(--offset, 14px));
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .attendance-wizard-panel-content {
+    animation: aw-in 0.22s ease-out;
+  }
+  .aw-back {
+    --offset: -14px;
+  }
+  .aw-extra[open] > :not(summary),
+  .aw-note[open] textarea {
+    animation: aw-in 0.16s ease-out;
+  }
+}
+@media (max-width: 820px) {
+  .aw-mark {
+    grid-template-columns: 1fr;
+  }
+  .aw-status {
+    flex-wrap: wrap;
+  }
+  .aw-who {
+    display: flex;
+    justify-content: space-between;
+  }
+  .aw-status button {
+    flex: 1;
+    padding: 6px;
+    font-size: 12px;
+  }
+  .aw-status button:last-child {
+    flex: none;
+  }
+  .aw-head,
+  .aw-tools,
+  .aw-person,
+  .aw-mark,
+  .aw-all {
+    padding: 12px;
+  }
+  .aw-controls {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 550px) {
+  .aw-person .aw-avatar,
+  .aw-status button[aria-pressed] svg {
+    display: none;
+  }
+  .aw-status {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .aw-status button:nth-child(3) {
+    grid-column: 1/2;
+  }
+  .aw-status button:last-child {
+    justify-self: end;
+  }
+  .aw-person small {
+    max-width: 32%;
+    font-size: 11px;
+  }
+  .aw-tools .aw-search {
+    flex-basis: 100%;
+  }
+  .aw-head h2 {
+    font-size: 16px;
+  }
+  .aw-people {
+    max-height: none;
+  }
+  .attendance-wizard .attendance-wizard-header {
+    padding: 9px;
+  }
+  .attendance-wizard .attendance-wizard-footer {
+    padding: 8px 0;
+  }
+}
+.attendance-page-wizard > .attendance-header {
+  width: 100%;
+  max-width: 1080px;
+  margin-inline: auto;
+}
+@media (max-width: 820px), (max-height: 580px) {
+  .attendance-wizard .attendance-wizard-footer {position:static}
+}
+@media (max-width: 550px) {
+  .attendance-wizard .attendance-wizard-footer-center {display:none}
+  .attendance-wizard .attendance-final-distribution-footer {display:none}
+}

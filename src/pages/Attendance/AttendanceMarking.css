@@ -1,0 +1,1944 @@
+.attendance-marking {
+  --marking-present: #4ade80;
+  --marking-absent: #f87171;
+  --marking-excused: #fbbf24;
+  --marking-unmarked: var(--muted);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  min-width: 0;
+}
+
+.attendance-marking *,
+.attendance-marking *::before,
+.attendance-marking *::after {
+  box-sizing: border-box;
+}
+
+.attendance-marking-overview.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  margin: 0;
+  padding: 0 0 14px;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.attendance-marking-list-information {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.attendance-marking-list-information-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--bg-panel-dark);
+  color: var(--muted);
+}
+
+.attendance-marking-list-information-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.attendance-marking-list-information-content > span {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.attendance-marking-list-information-content > strong {
+  color: var(--text);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.attendance-marking-list-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  min-width: 0;
+}
+
+.attendance-marking-list-meta > span {
+  min-width: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.attendance-marking-list-meta strong {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.attendance-marking-overview-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  gap: 6px;
+  padding: 7px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg-panel-dark);
+  color: var(--muted);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.attendance-marking-overview-badge strong {
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.attendance-marking-overview-badge.is-completed {
+  border-color: rgba(34, 197, 94, 0.22);
+  background: rgba(34, 197, 94, 0.06);
+  color: var(--marking-present);
+}
+
+.attendance-marking-overview-badge.is-completed strong {
+  color: var(--marking-present);
+}
+
+.attendance-marking-statistics {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0;
+  min-width: 0;
+  padding: 12px 0;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--bg-panel-dark);
+}
+
+.attendance-marking-stat-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  min-height: 42px;
+  padding: 2px 14px;
+  border-right: 1px solid var(--border);
+}
+
+.attendance-marking-stat-card:last-child {
+  border-right: 0;
+}
+
+.attendance-marking-stat-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+}
+
+.attendance-marking-stat-icon svg {
+  width: 19px;
+  height: 19px;
+}
+
+.attendance-marking-stat-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.attendance-marking-stat-content strong {
+  font-size: 23px;
+  font-weight: 600;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+
+.attendance-marking-stat-content span {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.attendance-marking-progress-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.attendance-marking-progress-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+}
+
+.attendance-marking-progress-label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.attendance-marking-progress-label svg {
+  flex-shrink: 0;
+}
+
+.attendance-marking-progress-percentage {
+  flex-shrink: 0;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.attendance-marking-progress-track {
+  width: 100%;
+  height: 5px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--bg-hover);
+}
+
+.attendance-marking-progress-fill {
+  height: 100%;
+  max-width: 100%;
+  border-radius: 10px;
+  background: var(--red);
+  transition: width 200ms ease, background 150ms ease;
+}
+
+.attendance-marking-progress-panel.is-completed
+  .attendance-marking-progress-fill {
+  background: #22c55e;
+}
+
+.attendance-marking-progress-panel.is-completed
+  .attendance-marking-progress-label,
+.attendance-marking-progress-panel.is-completed
+  .attendance-marking-progress-percentage {
+  color: var(--marking-present);
+}
+
+.attendance-marking-progress-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 5px 12px;
+  min-width: 0;
+}
+
+.attendance-marking-progress-footer span {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.attendance-marking-progress-footer strong {
+  color: var(--text);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.attendance-marking-members-panel.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.attendance-marking-members-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  min-width: 0;
+  padding: 0 0 12px;
+}
+
+.attendance-marking-section-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.attendance-marking-section-title > svg {
+  flex-shrink: 0;
+  color: var(--muted);
+}
+
+.attendance-marking-section-title > div {
+  min-width: 0;
+}
+
+.attendance-marking-section-title h3 {
+  margin: 0;
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.attendance-marking-section-title p {
+  margin: 3px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.attendance-marking-section-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 6px;
+  background: var(--bg-hover);
+  color: var(--muted);
+}
+
+.attendance-marking-section-icon svg {
+  width: 19px;
+  height: 19px;
+}
+
+.attendance-marking-members-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.attendance-marking-members-count strong {
+  color: var(--text);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.attendance-marking-members-count svg {
+  flex-shrink: 0;
+}
+
+.attendance-marking-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+  padding: 0 0 12px;
+}
+
+.attendance-marking-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+
+.attendance-marking-section-header .attendance-marking-section-title {
+  gap: 7px;
+}
+
+.attendance-marking-section-header .attendance-marking-section-title h3 {
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.attendance-marking-section-header .attendance-marking-section-title p {
+  font-size: 11px;
+}
+
+.attendance-marking-section-header .btn {
+  min-height: 30px;
+  padding: 5px 9px;
+  font-size: 11px;
+}
+
+.attendance-marking-group-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+  min-width: 0;
+}
+
+.attendance-marking-group-card {
+  --attendance-group-color: var(--muted);
+  --attendance-group-background: var(--bg-hover);
+  --attendance-group-border: var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+  padding: 11px 12px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--bg-panel-dark);
+  color: var(--text);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background 150ms ease, border-color 150ms ease;
+}
+
+.attendance-marking-group-card.mdp {
+  --attendance-group-color: #fb923c;
+  --attendance-group-background: rgba(251, 146, 60, 0.06);
+  --attendance-group-border: rgba(251, 146, 60, 0.3);
+}
+
+.attendance-marking-group-card.osp {
+  --attendance-group-color: #60a5fa;
+  --attendance-group-background: rgba(96, 165, 250, 0.06);
+  --attendance-group-border: rgba(96, 165, 250, 0.3);
+}
+
+.attendance-marking-group-card.osp_management {
+  --attendance-group-color: #c084fc;
+  --attendance-group-background: rgba(192, 132, 252, 0.06);
+  --attendance-group-border: rgba(192, 132, 252, 0.3);
+}
+
+.attendance-marking-group-card:hover:not(:disabled) {
+  border-color: var(--attendance-group-border);
+  background: var(--bg-hover);
+}
+
+.attendance-marking-group-card.is-selected {
+  border-color: var(--attendance-group-color);
+  background: var(--attendance-group-background);
+}
+
+.attendance-marking-group-header {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.attendance-marking-group-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 31px;
+  height: 31px;
+  flex-shrink: 0;
+  border-radius: 5px;
+  background: var(--attendance-group-background);
+}
+
+.attendance-marking-group-icon svg {
+  width: 17px;
+  height: 17px;
+}
+
+.attendance-marking-group-name {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.attendance-marking-group-name strong {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.attendance-marking-group-name span {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+
+.attendance-marking-group-completed {
+  flex-shrink: 0;
+  color: var(--marking-present);
+}
+
+.attendance-marking-group-statistics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 5px;
+  min-width: 0;
+}
+
+.attendance-marking-group-statistics > div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 0;
+  min-height: 23px;
+  padding: 2px;
+  border: 0;
+  background: transparent;
+}
+
+.attendance-marking-group-statistics > div > svg {
+  flex-shrink: 0;
+}
+
+.attendance-marking-group-statistics strong {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+}
+
+.attendance-marking-group-statistics .present {
+  color: var(--marking-present);
+}
+
+.attendance-marking-group-statistics .absent {
+  color: var(--marking-absent);
+}
+
+.attendance-marking-group-statistics .excused {
+  color: var(--marking-excused);
+}
+
+.attendance-marking-group-statistics .unmarked {
+  color: var(--marking-unmarked);
+}
+
+.attendance-marking-group-progress-track {
+  width: 100%;
+  height: 3px;
+  overflow: hidden;
+  border-radius: 5px;
+  background: var(--bg-hover);
+}
+
+.attendance-marking-group-progress-fill {
+  height: 100%;
+  max-width: 100%;
+  border-radius: 5px;
+  transition: width 200ms ease;
+}
+
+.attendance-marking-quick-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  min-width: 0;
+  padding: 11px 12px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--bg-panel-dark);
+}
+
+.attendance-marking-quick-actions-label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.attendance-marking-quick-actions-label > svg {
+  flex-shrink: 0;
+  color: var(--muted);
+}
+
+.attendance-marking-quick-actions-label > div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.attendance-marking-quick-actions-label strong {
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.attendance-marking-quick-actions-label span {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.attendance-marking-quick-actions-grid {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+}
+
+.attendance-marking-quick-button,
+.attendance-marking-status-button,
+.attendance-marking-bulk-button,
+.attendance-marking-filter-button {
+  --attendance-status-color: var(--muted);
+  --attendance-status-border: var(--border);
+  --attendance-status-background: var(--bg-panel-dark);
+  --attendance-status-hover: var(--bg-hover);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: background 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.attendance-marking-quick-button.present,
+.attendance-marking-status-button.present,
+.attendance-marking-bulk-button.present,
+.attendance-marking-filter-button.present {
+  --attendance-status-color: var(--marking-present);
+  --attendance-status-border: rgba(34, 197, 94, 0.3);
+  --attendance-status-background: rgba(34, 197, 94, 0.06);
+  --attendance-status-hover: rgba(34, 197, 94, 0.13);
+}
+
+.attendance-marking-quick-button.absent,
+.attendance-marking-status-button.absent,
+.attendance-marking-bulk-button.absent,
+.attendance-marking-filter-button.absent {
+  --attendance-status-color: var(--marking-absent);
+  --attendance-status-border: rgba(239, 68, 68, 0.3);
+  --attendance-status-background: rgba(239, 68, 68, 0.06);
+  --attendance-status-hover: rgba(239, 68, 68, 0.13);
+}
+
+.attendance-marking-quick-button.excused,
+.attendance-marking-status-button.excused,
+.attendance-marking-bulk-button.excused,
+.attendance-marking-filter-button.excused {
+  --attendance-status-color: var(--marking-excused);
+  --attendance-status-border: rgba(245, 158, 11, 0.3);
+  --attendance-status-background: rgba(245, 158, 11, 0.06);
+  --attendance-status-hover: rgba(245, 158, 11, 0.13);
+}
+
+.attendance-marking-quick-button svg,
+.attendance-marking-status-button svg,
+.attendance-marking-bulk-button svg,
+.attendance-marking-filter-button svg {
+  flex-shrink: 0;
+}
+
+.attendance-marking-quick-button {
+  min-height: 34px;
+  padding: 7px 10px;
+  border-color: var(--attendance-status-border);
+  background: var(--attendance-status-background);
+  color: var(--attendance-status-color);
+}
+
+.attendance-marking-quick-button:hover:not(:disabled) {
+  border-color: var(--attendance-status-color);
+  background: var(--attendance-status-hover);
+}
+
+.attendance-marking-filters {
+  display: grid;
+  grid-template-columns:
+    minmax(180px, 1.5fr)
+    minmax(140px, 1fr)
+    minmax(140px, 1fr)
+    auto;
+  align-items: end;
+  gap: 10px;
+  min-width: 0;
+  padding: 14px 0 10px;
+}
+
+.attendance-marking-filters > * {
+  min-width: 0;
+  margin-bottom: 0;
+}
+
+.attendance-marking-search {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.attendance-marking-search .form-label {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.attendance-marking-search-input {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.attendance-marking-search-input > svg {
+  position: absolute;
+  top: 50%;
+  left: 11px;
+  z-index: 1;
+  transform: translateY(-50%);
+  color: var(--muted);
+  pointer-events: none;
+}
+
+.attendance-marking-search-input .form-input {
+  width: 100%;
+  min-width: 0;
+  min-height: 38px;
+  margin: 0;
+  padding: 8px 11px 8px 35px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg-input);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 12px;
+  color-scheme: dark;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.attendance-marking-search-input .form-input::placeholder {
+  color: var(--muted);
+  opacity: 0.8;
+}
+
+.attendance-marking-search-input .form-input:focus {
+  outline: none;
+  border-color: var(--red);
+  box-shadow: 0 0 0 2px rgba(255, 48, 40, 0.08);
+}
+
+.attendance-marking-clear-filters {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 8px 12px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.attendance-marking-filter-shortcuts {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+  padding: 0 0 12px;
+}
+
+.attendance-marking-filter-button {
+  min-height: 30px;
+  padding: 5px 9px;
+  border-color: transparent;
+  background: transparent;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.attendance-marking-filter-button > span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 19px;
+  min-height: 18px;
+  padding: 2px 5px;
+  border-radius: 4px;
+  background: var(--bg-hover);
+  color: inherit;
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.attendance-marking-filter-button:hover:not(:disabled) {
+  background: var(--bg-hover);
+  color: var(--text);
+}
+
+.attendance-marking-filter-button.active {
+  border-color: var(--attendance-status-border);
+  background: var(--attendance-status-background);
+  color: var(--attendance-status-color);
+}
+
+.attendance-marking-filter-button.active:first-child {
+  border-color: rgba(255, 48, 40, 0.3);
+  background: rgba(255, 48, 40, 0.07);
+  color: var(--red);
+}
+
+.attendance-marking-filter-button.unmarked.active {
+  border-color: var(--border);
+  background: var(--bg-hover);
+  color: var(--text);
+}
+
+.attendance-marking-table-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 9px 16px;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-bottom: 0;
+  border-radius: 7px 7px 0 0;
+  background: var(--bg-panel-dark);
+}
+
+.attendance-marking-table-count {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px 12px;
+  min-width: 0;
+}
+
+.attendance-marking-table-count > span {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.attendance-marking-table-count strong {
+  color: var(--text);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.attendance-marking-visible-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  min-width: 0;
+}
+
+.attendance-marking-visible-actions > span {
+  margin-right: 3px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.attendance-marking-bulk-button {
+  min-height: 29px;
+  padding: 5px 8px;
+  border-color: var(--attendance-status-border);
+  background: var(--attendance-status-background);
+  color: var(--attendance-status-color);
+}
+
+.attendance-marking-bulk-button:hover:not(:disabled) {
+  border-color: var(--attendance-status-color);
+  background: var(--attendance-status-hover);
+}
+
+.attendance-marking-bulk-button.reset:hover:not(:disabled) {
+  border-color: rgba(239, 68, 68, 0.3);
+  background: rgba(239, 68, 68, 0.06);
+  color: var(--marking-absent);
+}
+
+.attendance-marking-table-wrapper.table-wrapper {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin: 0;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 0;
+  background: transparent;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+.attendance-marking-table.data-table {
+  width: 100%;
+  min-width: 860px;
+  margin: 0;
+  border: 0;
+  border-collapse: collapse;
+  border-spacing: 0;
+  background: transparent;
+}
+
+.attendance-marking-table thead {
+  background: var(--bg-panel-dark);
+}
+
+.attendance-marking-table th {
+  padding: 10px;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-align: left;
+  text-transform: none;
+  white-space: nowrap;
+}
+
+.attendance-marking-table td {
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.attendance-marking-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.attendance-marking-table th:first-child,
+.attendance-marking-table td:first-child {
+  width: 38px;
+  padding-left: 12px;
+  text-align: center;
+}
+
+.attendance-marking-table th:last-child,
+.attendance-marking-table td:last-child {
+  width: 48px;
+  padding-right: 12px;
+  text-align: center;
+}
+
+.attendance-marking-table th:nth-child(2) {
+  min-width: 165px;
+}
+
+.attendance-marking-table th:nth-child(3) {
+  min-width: 135px;
+}
+
+.attendance-marking-table th:nth-child(4) {
+  min-width: 205px;
+}
+
+.attendance-marking-table th:nth-child(5) {
+  min-width: 160px;
+}
+
+.attendance-marking-number {
+  color: var(--muted);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.attendance-marking-member-row {
+  --attendance-row-accent: transparent;
+  background: transparent;
+  transition: background 150ms ease;
+}
+
+.attendance-marking-member-row.status-present {
+  --attendance-row-accent: #22c55e;
+}
+
+.attendance-marking-member-row.status-absent {
+  --attendance-row-accent: #ef4444;
+}
+
+.attendance-marking-member-row.status-excused {
+  --attendance-row-accent: #f59e0b;
+}
+
+.attendance-marking-member-row.status-unmarked {
+  --attendance-row-accent: transparent;
+}
+
+.attendance-marking-member-row > td:first-child {
+  box-shadow: inset 2px 0 0 var(--attendance-row-accent);
+}
+
+.attendance-marking-member-row:hover {
+  background: var(--bg-hover);
+}
+
+.attendance-marking-member-profile {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.attendance-marking-member-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 33px;
+  height: 33px;
+  flex-shrink: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--bg-hover);
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.attendance-marking-member-avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.attendance-marking-member-name {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.attendance-marking-member-name > strong {
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.attendance-marking-member-unmarked {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+.attendance-marking-member-unmarked svg {
+  flex-shrink: 0;
+}
+
+.attendance-marking-member-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.attendance-marking-member-group svg {
+  flex-shrink: 0;
+}
+
+.attendance-marking-member-group.mdp {
+  color: #fb923c;
+}
+
+.attendance-marking-member-group.osp {
+  color: #60a5fa;
+}
+
+.attendance-marking-member-group.osp_management {
+  color: #c084fc;
+}
+
+.attendance-marking-status-buttons {
+  display: flex;
+  align-items: stretch;
+  gap: 4px;
+  min-width: 0;
+}
+
+.attendance-marking-status-button {
+  flex: 1;
+  min-width: 50px;
+  min-height: 34px;
+  padding: 6px 9px;
+  background: var(--bg-panel-dark);
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.attendance-marking-status-button.excused {
+  min-width: 75px;
+}
+
+.attendance-marking-status-button:hover:not(:disabled) {
+  border-color: var(--attendance-status-border);
+  background: var(--attendance-status-background);
+  color: var(--attendance-status-color);
+}
+
+.attendance-marking-status-button.selected {
+  border-color: var(--attendance-status-color);
+  background: var(--attendance-status-hover);
+  color: var(--attendance-status-color);
+  font-weight: 600;
+}
+
+.attendance-marking-status-button.selected > svg {
+  stroke-width: 2.5;
+}
+
+.attendance-marking-notes {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.attendance-marking-notes-input.form-input {
+  display: block;
+  width: 100%;
+  min-width: 130px;
+  min-height: 34px;
+  max-height: 160px;
+  margin: 0;
+  padding: 7px 9px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: var(--bg-input);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 1.5;
+  resize: vertical;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.attendance-marking-notes-input::placeholder {
+  color: var(--muted);
+  opacity: 0.7;
+}
+
+.attendance-marking-notes-input:focus {
+  outline: none;
+  border-color: var(--red);
+  box-shadow: 0 0 0 2px rgba(255, 48, 40, 0.08);
+}
+
+.attendance-marking-notes-counter {
+  align-self: flex-end;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+}
+
+.attendance-marking-member-action {
+  text-align: center;
+}
+
+.attendance-marking-reset-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: background 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.attendance-marking-reset-button:hover:not(:disabled) {
+  border-color: rgba(239, 68, 68, 0.25);
+  background: rgba(239, 68, 68, 0.07);
+  color: var(--marking-absent);
+}
+
+.attendance-marking-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 170px;
+  padding: 24px 16px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+  text-align: center;
+}
+
+.attendance-marking-empty > svg {
+  width: 30px;
+  height: 30px;
+  margin-bottom: 2px;
+  opacity: 0.8;
+}
+
+.attendance-marking-empty > strong {
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.attendance-marking-empty > p {
+  max-width: 420px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.attendance-marking-empty > .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 3px;
+}
+
+.attendance-marking-table-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  min-width: 0;
+  padding: 11px 12px;
+  border: 1px solid var(--border);
+  border-top: 0;
+  border-radius: 0 0 7px 7px;
+  background: var(--bg-panel-dark);
+}
+
+.attendance-marking-footer-counts {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px 14px;
+  min-width: 0;
+}
+
+.attendance-marking-footer-counts > span {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.attendance-marking-footer-counts strong {
+  color: var(--text);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.attendance-marking-footer-rate {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.attendance-marking-footer-rate svg {
+  flex-shrink: 0;
+  color: var(--marking-present);
+}
+
+.attendance-marking-footer-rate strong {
+  color: var(--marking-present);
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.attendance-marking-event-information,
+.attendance-marking-warning,
+.attendance-marking-success {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px 12px;
+  min-width: 0;
+  padding: 11px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg-panel-dark);
+}
+
+.attendance-marking-event-information > svg,
+.attendance-marking-warning > svg,
+.attendance-marking-success > svg {
+  align-self: flex-start;
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
+}
+
+.attendance-marking-event-information > div,
+.attendance-marking-warning > div,
+.attendance-marking-success > div {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.attendance-marking-event-information strong,
+.attendance-marking-warning strong,
+.attendance-marking-success strong {
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.attendance-marking-event-information p,
+.attendance-marking-warning p,
+.attendance-marking-success p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.attendance-marking-event-information {
+  border-color: var(--border);
+  background: transparent;
+}
+
+.attendance-marking-event-information > svg {
+  color: var(--muted);
+}
+
+.attendance-marking-warning {
+  border-color: rgba(245, 158, 11, 0.22);
+  background: rgba(245, 158, 11, 0.035);
+}
+
+.attendance-marking-warning > svg,
+.attendance-marking-warning strong {
+  color: var(--marking-excused);
+}
+
+.attendance-marking-warning .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 6px 10px;
+  font-size: 11px;
+}
+
+.attendance-marking-success {
+  border-color: rgba(34, 197, 94, 0.22);
+  background: rgba(34, 197, 94, 0.035);
+}
+
+.attendance-marking-success > svg,
+.attendance-marking-success strong {
+  color: var(--marking-present);
+}
+
+.attendance-marking-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  min-width: 0;
+  padding: 11px 12px;
+  border: 1px solid rgba(239, 68, 68, 0.25);
+  border-radius: 6px;
+  background: rgba(239, 68, 68, 0.05);
+  color: #fca5a5;
+  font-size: 12px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.attendance-marking-error > svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.attendance-marking button:disabled,
+.attendance-marking input:disabled,
+.attendance-marking textarea:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.attendance-marking button:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
+@media (max-width: 1450px) {
+  .attendance-marking-stat-card {
+    gap: 7px;
+    padding-right: 10px;
+    padding-left: 10px;
+  }
+
+  .attendance-marking-stat-icon {
+    width: 23px;
+    height: 23px;
+  }
+
+  .attendance-marking-stat-content strong {
+    font-size: 21px;
+  }
+
+  .attendance-marking-group-card {
+    padding: 10px;
+  }
+
+  .attendance-marking-table th,
+  .attendance-marking-table td {
+    padding-right: 8px;
+    padding-left: 8px;
+  }
+}
+
+@media (max-width: 1200px) {
+  .attendance-marking-stat-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+  }
+
+  .attendance-marking-stat-icon {
+    width: 20px;
+    height: 20px;
+  }
+
+  .attendance-marking-stat-content {
+    width: 100%;
+  }
+
+  .attendance-marking-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .attendance-marking-clear-filters {
+    width: 100%;
+  }
+
+  .attendance-marking-table-toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .attendance-marking-quick-actions {
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 950px) {
+  .attendance-marking-group-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 7px;
+  }
+
+  .attendance-marking-group-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 8px 14px;
+  }
+
+  .attendance-marking-group-progress-track {
+    grid-column: 1 / -1;
+  }
+
+  .attendance-marking-group-statistics {
+    gap: 8px;
+  }
+
+  .attendance-marking-quick-actions-grid {
+    width: 100%;
+  }
+
+  .attendance-marking-quick-button {
+    flex: 1;
+  }
+}
+
+@media (max-width: 750px) {
+  .attendance-marking {
+    gap: 12px;
+  }
+
+  .attendance-marking-overview.panel {
+    gap: 12px;
+    padding-bottom: 12px;
+  }
+
+  .attendance-marking-statistics {
+    padding: 10px 0;
+  }
+
+  .attendance-marking-stat-card {
+    padding-right: 8px;
+    padding-left: 8px;
+  }
+
+  .attendance-marking-stat-content strong {
+    font-size: 20px;
+  }
+
+  .attendance-marking-stat-content span {
+    font-size: 10px;
+  }
+
+  .attendance-marking-list-information {
+    flex-wrap: wrap;
+    gap: 9px;
+  }
+
+  .attendance-marking-list-information-icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .attendance-marking-list-information-content > strong {
+    font-size: 15px;
+  }
+
+  .attendance-marking-overview-badge {
+    margin-left: auto;
+  }
+
+  .attendance-marking-members-header {
+    padding-bottom: 10px;
+  }
+
+  .attendance-marking-section-title h3 {
+    font-size: 14px;
+  }
+
+  .attendance-marking-section-title p {
+    font-size: 11px;
+  }
+
+  .attendance-marking-table-toolbar,
+  .attendance-marking-table-footer {
+    padding: 10px;
+  }
+
+  .attendance-marking-filter-shortcuts {
+    gap: 5px;
+  }
+
+  .attendance-marking-filter-button {
+    padding: 5px 7px;
+  }
+}
+
+@media (max-width: 600px) {
+  .attendance-marking-list-information {
+    align-items: flex-start;
+  }
+
+  .attendance-marking-list-information-content {
+    flex-basis: calc(100% - 48px);
+  }
+
+  .attendance-marking-list-meta {
+    gap: 3px 10px;
+  }
+
+  .attendance-marking-list-meta > span {
+    font-size: 11px;
+  }
+
+  .attendance-marking-overview-badge {
+    margin-left: 45px;
+    padding: 5px 8px;
+  }
+
+  .attendance-marking-statistics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0;
+    padding: 0;
+  }
+
+  .attendance-marking-stat-card {
+    flex-direction: row;
+    align-items: center;
+    gap: 9px;
+    min-height: 58px;
+    padding: 10px 12px;
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .attendance-marking-stat-card.total {
+    grid-column: 1 / -1;
+  }
+
+  .attendance-marking-stat-card.present,
+  .attendance-marking-stat-card.excused {
+    border-right: 1px solid var(--border);
+  }
+
+  .attendance-marking-stat-card.excused,
+  .attendance-marking-stat-card.unmarked {
+    border-bottom: 0;
+  }
+
+  .attendance-marking-stat-content strong {
+    font-size: 21px;
+  }
+
+  .attendance-marking-stat-content span {
+    font-size: 11px;
+  }
+
+  .attendance-marking-group-card {
+    gap: 8px 10px;
+    padding: 10px;
+  }
+
+  .attendance-marking-group-name strong {
+    font-size: 11px;
+  }
+
+  .attendance-marking-group-name span {
+    font-size: 10px;
+  }
+
+  .attendance-marking-group-icon {
+    width: 28px;
+    height: 28px;
+  }
+
+  .attendance-marking-group-statistics {
+    gap: 3px;
+  }
+
+  .attendance-marking-group-statistics > div {
+    gap: 3px;
+  }
+
+  .attendance-marking-quick-actions {
+    padding: 10px;
+  }
+
+  .attendance-marking-quick-actions-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .attendance-marking-quick-button {
+    min-height: 39px;
+    padding: 7px;
+    font-size: 11px;
+  }
+
+  .attendance-marking-quick-button.excused {
+    grid-column: 1 / -1;
+  }
+
+  .attendance-marking-filters {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    padding-top: 12px;
+  }
+
+  .attendance-marking-search-input .form-input {
+    min-height: 42px;
+    font-size: 16px;
+  }
+
+  .attendance-marking-clear-filters {
+    min-height: 40px;
+  }
+
+  .attendance-marking-filter-button {
+    min-height: 34px;
+    font-size: 11px;
+  }
+
+  .attendance-marking-table-count {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .attendance-marking-visible-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    width: 100%;
+  }
+
+  .attendance-marking-visible-actions > span {
+    grid-column: 1 / -1;
+    margin-bottom: 2px;
+  }
+
+  .attendance-marking-bulk-button {
+    min-height: 38px;
+    padding: 7px 8px;
+  }
+
+  .attendance-marking-table.data-table {
+    min-width: 880px;
+  }
+
+  .attendance-marking-status-button {
+    min-height: 42px;
+  }
+
+  .attendance-marking-notes-input.form-input {
+    min-height: 42px;
+    font-size: 16px;
+  }
+
+  .attendance-marking-reset-button {
+    width: 36px;
+    height: 36px;
+  }
+
+  .attendance-marking-table-footer {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .attendance-marking-footer-counts {
+    gap: 5px 10px;
+  }
+
+  .attendance-marking-warning,
+  .attendance-marking-success,
+  .attendance-marking-event-information {
+    align-items: flex-start;
+    padding: 10px;
+  }
+
+  .attendance-marking-warning .btn {
+    width: 100%;
+    min-height: 38px;
+  }
+}
+
+@media (max-width: 380px) {
+  .attendance-marking {
+    gap: 10px;
+  }
+
+  .attendance-marking-list-information-icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .attendance-marking-list-information-icon svg {
+    width: 19px;
+    height: 19px;
+  }
+
+  .attendance-marking-list-information-content {
+    flex-basis: calc(100% - 42px);
+  }
+
+  .attendance-marking-overview-badge {
+    margin-left: 41px;
+  }
+
+  .attendance-marking-stat-card {
+    gap: 7px;
+    padding: 9px;
+  }
+
+  .attendance-marking-stat-icon {
+    width: 19px;
+    height: 19px;
+  }
+
+  .attendance-marking-stat-content strong {
+    font-size: 20px;
+  }
+
+  .attendance-marking-stat-content span {
+    font-size: 10px;
+  }
+
+  .attendance-marking-group-card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 7px;
+  }
+
+  .attendance-marking-group-statistics {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .attendance-marking-group-statistics > div {
+    justify-content: flex-start;
+    padding-left: 4px;
+  }
+
+  .attendance-marking-section-icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .attendance-marking-section-title {
+    gap: 8px;
+  }
+
+  .attendance-marking-section-title h3 {
+    font-size: 13px;
+  }
+
+  .attendance-marking-members-count {
+    font-size: 11px;
+  }
+
+  .attendance-marking-filter-button {
+    gap: 4px;
+    padding: 5px 6px;
+    font-size: 10px;
+  }
+
+  .attendance-marking-footer-counts > span {
+    font-size: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .attendance-marking *,
+  .attendance-marking *::before,
+  .attendance-marking *::after {
+    transition: none;
+    animation: none;
+    scroll-behavior: auto;
+  }
+}
+
+.attendance-marking {
+  gap: 10px;
+}
+.attendance-marking .attendance-marking-groups,
+.attendance-marking .attendance-marking-filter-shortcuts,
+.attendance-marking .attendance-marking-stat-card.total,
+.attendance-marking .attendance-marking-progress-footer,
+.attendance-marking .attendance-marking-members-header,
+.attendance-marking .attendance-marking-footer-counts,
+.attendance-marking .attendance-marking-list-information-content > span {
+  display: none;
+}
+.attendance-marking .attendance-marking-overview.panel {
+  gap: 8px;
+  padding-bottom: 8px;
+}
+.attendance-marking .attendance-marking-statistics {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding: 6px 0;
+}
+.attendance-marking .attendance-marking-stat-card {
+  min-height: 36px;
+}
+.attendance-marking .attendance-marking-filters {
+  padding: 8px 0;
+}
+.attendance-marking .attendance-marking-bulk-disclosure {
+  min-width: 0;
+}
+.attendance-marking .attendance-marking-bulk-disclosure > summary {
+  width: fit-content;
+  max-width: 100%;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg-input);
+  color: var(--text);
+  font-size: 12px;
+  cursor: pointer;
+}
+.attendance-marking
+  .attendance-marking-bulk-disclosure
+  > summary:focus-visible {
+  outline: 2px solid var(--red);
+}
+.attendance-marking .attendance-marking-bulk-disclosure[open] > summary {
+  margin-bottom: 8px;
+}
+@media (max-width: 600px) {
+  .attendance-marking .attendance-marking-statistics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .attendance-marking .attendance-marking-stat-card {
+    border: 0;
+  }
+}

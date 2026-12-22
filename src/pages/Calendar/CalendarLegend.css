@@ -1,0 +1,170 @@
+.calendar-legend {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-panel);
+}
+
+.calendar-legend-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px;
+  border-bottom: 1px solid var(--border);
+}
+
+.calendar-legend-header-icon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  background: var(--bg-input);
+  color: var(--muted);
+}
+
+.calendar-legend-header h3 {
+  margin: 0 0 5px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.calendar-legend-header p {
+  margin: 0;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.calendar-legend-content {
+  padding: 15px;
+}
+
+.calendar-legend-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.calendar-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--bg-panel-dark);
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+  transition: background 150ms, opacity 150ms;
+}
+
+.calendar-legend-item:hover,
+.calendar-legend-item.is-active {
+  background: var(--bg-hover);
+}
+
+.calendar-legend-item.is-dimmed {
+  opacity: 0.45;
+}
+
+.calendar-legend-item.is-dimmed:hover {
+  opacity: 1;
+}
+
+.calendar-legend-icon {
+  display: grid;
+  place-items: center;
+  width: 33px;
+  height: 33px;
+  flex-shrink: 0;
+  border-radius: 7px;
+}
+
+.calendar-legend-label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.calendar-legend-label strong {
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.calendar-legend-label span {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  font-size: 10px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.calendar-legend-extra {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 15px;
+  padding-top: 15px;
+  border-top: 1px solid var(--border);
+}
+
+.calendar-legend-holiday {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--bg-panel-dark);
+  color: var(--muted);
+  text-align: left;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.calendar-legend-holiday.is-active {
+  border-color: rgba(239, 68, 68, 0.2);
+  background: rgba(239, 68, 68, 0.06);
+  color: #fca5a5;
+}
+
+.calendar-legend-holiday span {
+  flex: 1;
+}
+
+.calendar-legend-holiday small {
+  font-size: 10px;
+}
+
+.calendar-legend-today {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 5px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.calendar-legend-today svg {
+  flex-shrink: 0;
+  color: var(--red);
+}
+
+@media (max-width: 480px) {
+  .calendar-legend-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .calendar-legend-content,
+  .calendar-legend-header {
+    padding: 12px;
+  }
+}

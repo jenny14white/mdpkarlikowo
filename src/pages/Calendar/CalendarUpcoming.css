@@ -1,0 +1,176 @@
+.calendar-upcoming {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-panel);
+}
+
+.calendar-upcoming-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px;
+  border-bottom: 1px solid var(--border);
+}
+
+.calendar-upcoming-header-icon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  color: var(--red);
+  background: rgba(255, 48, 40, 0.1);
+}
+
+.calendar-upcoming-header h3 {
+  margin: 0 0 5px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.calendar-upcoming-header p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.calendar-upcoming-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.calendar-upcoming-event {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+  padding: 14px 18px;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  background: transparent;
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+  transition: background 150ms;
+}
+
+.calendar-upcoming-event:last-child {
+  border-bottom: 0;
+}
+
+.calendar-upcoming-event:hover {
+  background: var(--bg-hover);
+}
+
+.calendar-upcoming-date {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 47px;
+  min-height: 53px;
+  flex-shrink: 0;
+  border: 1px solid;
+  border-radius: 8px;
+}
+
+.calendar-upcoming-date strong {
+  font-size: 22px;
+  line-height: 1.1;
+  font-weight: 700;
+}
+
+.calendar-upcoming-date span {
+  margin-top: 4px;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.calendar-upcoming-content {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+}
+
+.calendar-upcoming-title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+}
+
+.calendar-upcoming-title strong {
+  font-size: 13px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.calendar-upcoming-relative {
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.calendar-upcoming-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.calendar-upcoming-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.calendar-upcoming-meta svg {
+  flex-shrink: 0;
+}
+
+.calendar-upcoming-arrow {
+  flex-shrink: 0;
+  color: var(--muted);
+}
+
+.calendar-upcoming-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 190px;
+  padding: 24px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.calendar-upcoming-empty strong {
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.calendar-upcoming-empty p {
+  max-width: 260px;
+  margin: 0;
+  line-height: 1.6;
+}
+
+@media (max-width: 550px) {
+  .calendar-upcoming-header,
+  .calendar-upcoming-event {
+    padding: 12px;
+  }
+}
